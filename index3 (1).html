@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <style>
+    :root{
+      --bg:#f6f5f1;
+      --ink:#171717;
+      --muted:#7a7a7a;
+      --line:rgba(23,23,23,.18);
+      --dark:#1e1e1e;
+      --accent:#e63946;
+      --shadow:0 18px 50px rgba(0,0,0,.08);
+      --page:min(100%,980px);
+      --narrow:min(100%,760px);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Arial,Helvetica,sans-serif;
+      line-height:1.45;
+      overflow-x:hidden;
+    }
+
+    .site{width:var(--page);margin:0 auto}
+    .section{position:relative;width:100%;padding:clamp(56px,8vw,120px) 24px}
+    .inner{width:var(--narrow);margin:0 auto}
+
+    .header{
+      padding:24px 24px 12px;
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#222;
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand::before{content:"";width:10px;height:10px;border:1.5px solid currentColor;display:inline-block}
+    .nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+    .nav a{color:inherit;text-decoration:none;opacity:.8}
+    .nav a:hover{opacity:1}
+
+    .hero{padding-top:68px;padding-bottom:110px}
+    .hero-card{
+      width:min(520px,100%);aspect-ratio:.78;margin:0 auto;
+      border:2px solid #2a2a2a;background:#fbfbfa;box-shadow:var(--shadow);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;
+    }
+    .hero-card::before{content:"";position:absolute;width:72%;height:72%;top:14%;left:14%;border:1px solid var(--line)}
+    .hero-card::after{content:"";position:absolute;width:84%;height:84%;top:8%;left:8%;border:1px solid var(--line);opacity:.55}
+    .hero-kicker{
+      position:absolute;top:18px;left:18px;
+      font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#444;opacity:.75;
+    }
+    .hero h1{
+      margin:0;text-align:center;font-size:clamp(34px,5vw,62px);
+      line-height:.86;letter-spacing:.02em;font-weight:700;text-transform:uppercase;
+      max-width:6.2ch;z-index:1;
+    }
+    .hero .subtitle{margin-top:20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);z-index:1}
+    .hero-figure{
+      width:46%;min-width:170px;aspect-ratio:1/1;margin-top:28px;border-radius:2px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0)),
+        radial-gradient(circle at 30% 30%,rgba(230,57,70,.25),transparent 45%),
+        linear-gradient(135deg,#d9d9d9,#bdbdbd);
+      border:1px solid rgba(0,0,0,.08);z-index:1;position:relative;
+    }
+    .hero-figure::after{content:"";position:absolute;inset:18%;border:1.5px solid rgba(20,20,20,.24)}
+
+    .dark-section{background:var(--dark);color:#fff;padding-top:88px;padding-bottom:88px}
+    .bio-grid{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}
+    .portrait{
+      width:150px;height:210px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0)),
+        linear-gradient(135deg,#4b4b4b,#242424);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 20px 50px rgba(0,0,0,.24);
+      position:relative;overflow:hidden;
+    }
+    .portrait::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.08)}
+    .bio-copy{padding-top:4px;font-size:17px;line-height:1.5;letter-spacing:.01em;max-width:520px}
+    .bio-copy p{margin:0 0 18px}
+    .micro-list{
+      margin-top:18px;display:grid;grid-template-columns:1fr;gap:10px;
+      font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.5);
+    }
+
+    .section-title{
+      text-align:center;font-size:12px;letter-spacing:.28em;
+      text-transform:uppercase;color:#777;margin-bottom:22px;
+    }
+    .panel{
+      width:min(760px,100%);margin:0 auto;
+      background:#f9f9f8;border:1px solid rgba(0,0,0,.08);
+      box-shadow:var(--shadow);padding:34px;
+    }
+
+    .cards{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+    .card{
+      width:220px;min-height:160px;padding:24px;color:#fff;
+      display:flex;flex-direction:column;justify-content:space-between;
+      border-radius:4px;position:relative;overflow:hidden;
+    }
+    .card::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.12)}
+    .card-red{background:var(--accent)}
+    .card-black{background:#111}
+    .card-grey{background:#555}
+    .card h3{font-size:16px;letter-spacing:.04em;text-transform:uppercase;z-index:1;position:relative}
+    .card p{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;z-index:1;position:relative}
+
+    .hackathon-band{
+      background:#111;padding:56px 24px;
+      display:flex;flex-direction:column;align-items:center;gap:18px;
+    }
+    .hackathon-band p{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+    .hackathon-link{
+      display:inline-block;padding:14px 36px;
+      border:2px solid #fff;color:#fff;text-decoration:none;
+      font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+      transition:background .2s,color .2s;position:relative;
+    }
+    .hackathon-link:hover{background:#fff;color:#111}
+    .hackathon-link::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.18)}
+
+    .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .swatch{
+      height:118px;border:1px solid rgba(0,0,0,.12);
+      display:flex;align-items:flex-end;padding:10px;
+      font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    }
+    .swatch:nth-child(1){background:#e63946;color:#fff}
+    .swatch:nth-child(2){background:#111;color:#fff}
+    .swatch:nth-child(3){background:#bdbdbd;color:#111}
+    .swatch:nth-child(4){background:#f6f5f1;color:#111;border:1px solid rgba(0,0,0,.18)}
+
+    .type-panel{display:grid;gap:18px}
+    .type-card{min-height:132px;background:#101010;color:#fff;padding:22px 26px;position:relative;overflow:hidden}
+    .type-card.light{background:#f7f7f5;color:#121212;border:1px solid rgba(0,0,0,.12)}
+    .type-card .big{font-size:clamp(30px,4vw,48px);line-height:.92;font-weight:700;letter-spacing:.02em;max-width:8ch;margin:0}
+    .type-card .tag{margin-top:10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+    .type-card::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.08);pointer-events:none}
+    .type-card.light::after{border-color:rgba(0,0,0,.08)}
+
+    .statement-box{
+      width:min(560px,100%);background:#242424;color:#fff;
+      padding:32px 32px 28px;box-shadow:var(--shadow);
+      position:relative;overflow:hidden;min-height:170px;
+    }
+    .statement-box::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.08)}
+    .statement-box h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.05;max-width:10ch;letter-spacing:.01em;position:relative;z-index:1}
+    .statement-box p{margin:18px 0 0;position:relative;z-index:1;color:rgba(255,255,255,.72);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+    .statement-box a{color:var(--accent);text-decoration:none}
+    .statement-box a:hover{text-decoration:underline}
+
+    .footer{
+      padding:56px 24px 86px;color:#6f6f6f;text-align:center;
+      font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    }
+    .footer a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+
+    @media(max-width:900px){
+      .site{width:100%}
+      .bio-grid{grid-template-columns:1fr}
+      .portrait{width:100%;max-width:220px;height:180px}
+      .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:640px){
+      .section{padding-left:16px;padding-right:16px}
+      .hero{padding-top:52px}
+      .hero-card{width:100%}
+      .panel,.statement-box{width:100%;padding-left:18px;padding-right:18px}
+      .swatches{grid-template-columns:1fr}
+      .nav{display:none}
+      .header{justify-content:center}
+      .bio-copy{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <main class="site">
+
+    <header class="header">
+      <div class="brand">My Portfolio</div>
+      <nav class="nav">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="section hero" id="hero">
+      <div class="hero-card">
+        <div class="hero-kicker">Portfolio</div>
+        <h1>Creative Developer</h1>
+        <div class="subtitle">Design · Code · Hackathons</div>
+        <div class="hero-figure" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="about">
+      <div class="inner bio-grid">
+        <div class="portrait" aria-hidden="true"></div>
+        <div class="bio-copy">
+          <p>I'm a developer and designer who loves building things fast, especially under hackathon pressure.</p>
+          <p>I enjoy crafting clean interfaces, writing solid code, and turning ideas into working products within tight deadlines.</p>
+          <p>Currently focused on web development, UI/UX design, and competitive hackathons.</p>
+          <div class="micro-list">
+            <span>Web Development</span>
+            <span>UI / UX Design</span>
+            <span>Hackathon Builder</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-title">Selected Projects</div>
+      <div class="panel">
+        <div class="cards">
+          <div class="card card-red">
+            <h3>Hackathon App</h3>
+            <p>Built in 24 hours</p>
+          </div>
+          <div class="card card-black">
+            <h3>Portfolio Site</h3>
+            <p>Editorial design</p>
+          </div>
+          <div class="card card-grey">
+            <h3>UI System</h3>
+            <p>Component library</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hackathon-band">
+      <p>My Hackathon Project</p>
+      <a class="hackathon-link" href="https://devpost.com" target="_blank" rel="noopener noreferrer">
+        View Hackathon &rarr;
+      </a>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-title">Skills &amp; Stack</div>
+      <div class="panel">
+        <div class="swatches">
+          <div class="swatch">HTML / CSS</div>
+          <div class="swatch">JavaScript</div>
+          <div class="swatch">UI Design</div>
+          <div class="swatch">Figma</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="typography">
+      <div class="section-title">Typography</div>
+      <div class="panel type-panel">
+        <div class="type-card light">
+          <p class="big">AaBbCc123</p>
+          <div class="tag">Primary typeface / light mode</div>
+        </div>
+        <div class="type-card">
+          <p class="big">AaBbCc123</p>
+          <div class="tag">Secondary typeface / dark mode</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="display:flex;justify-content:center;">
+      <div class="statement-box">
+        <h2>Let's build something together.</h2>
+        <p>Reach out &mdash; <a href="mailto:[email]">[email]</a></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      &copy; 2026 My Portfolio &nbsp;&mdash;&nbsp;
+      <a href="index8.html">Personal Identity</a>
+      &nbsp;|&nbsp;
+      <a href="index10.html">Design Page</a>
+    </footer>
+
+  </main>
+</body>
+</html>
